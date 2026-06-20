@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🚀 TurboSMM | Instagram & Telegram</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background: #070a14;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1rem;
+        }
+
+        .dashboard {
+            max-width: 1200px;
+            width: 100%;
+            background: rgba(14, 18, 34, 0.6);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border-radius: 48px;
+            padding: 2rem 2rem 2.2rem;
+            border: 1px solid rgba(80, 180, 255, 0.08);
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(0, 180, 255, 0.06);
+        }
+
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 2.2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .logo-icon {
+            width: 52px;
+            height: 52px;
+            background: linear-gradient(135deg, #00b4ff, #7c3aed);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: #fff;
+            box-shadow: 0 8px 28px rgba(0, 180, 255, 0.25);
+        }
+
+        .logo-text {
+            font-size: 1.9rem;
+            font-weight: 700;
+            background: linear-gradient(to right, #b7e4ff, #a78bfa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .logo-badge {
+            background: rgba(0, 180, 255, 0.12);
+            padding: 0.2rem 1rem;
+            border-radius: 60px;
+            border: 1px solid rgba(0, 180, 255, 0.15);
+            font-size: 0.75rem;
+            color: #8ac8ff;
+        }
+
+        .user-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 0.3rem 1.2rem 0.3rem 0.8rem;
+            border-radius: 60px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .user-area i {
+            color: #6a9eff;
+        }
+
+        .nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.3rem 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+            margin-bottom: 2rem;
+        }
+
+        .nav a {
+            color: #a0b7e0;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            padding: 0.2rem 0;
+            border-bottom: 2px solid transparent;
+            transition: 0.2s;
+        }
+
+        .nav a i {
+            margin-right: 6px;
+            opacity: 0.7;
+        }
+
+        .nav a:hover,
+        .nav a.active {
+            color: #b7e4ff;
+            border-bottom-color: #5b8cff;
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin: 1.8rem 0 1.2rem 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title i {
+            color: #5b8cff;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.2rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .price-card {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 28px;
+            padding: 1.2rem 1rem;
+            text-align: center;
+            transition: 0.25s;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .price-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(0, 180, 255, 0.2);
+            background: rgba(0, 180, 255, 0.03);
+        }
+
+        .price-card .amount {
+            font-size: 1.6rem;
+            font-weight: 700;
+            background: linear-gradient(145deg, #c0e0ff, #a78bfa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .price-card .desc {
+            font-size: 0.9rem;
+            color: #b0c8f0;
+            margin: 6px 0 10px 0;
+        }
+
+        .price-card .feature {
+            font-size: 0.8rem;
+            color: #8aa3d0;
+            margin: 4px 0;
+        }
+
+        .price-card .feature i {
+            color: #4caf88;
+            margin-right: 4px;
+        }
+
+        .btn-order {
+            margin-top: 12px;
+            background: linear-gradient(145deg, #0088ff, #6d28d9);
+            border: none;
+            padding: 0.45rem 1.8rem;
+            border-radius: 60px;
+            font-weight: 600;
+            color: #fff;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 4px 16px rgba(0, 136, 255, 0.15);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .btn-order:hover {
+            transform: scale(1.04);
+            box-shadow: 0 6px 28px rgba(0, 136, 255, 0.3);
+        }
+
+        .btn-order:active {
+            transform: scale(0.96);
+        }
+
+        .telegram-highlight {
+            background: rgba(0, 180, 255, 0.03);
+            border: 1px solid rgba(0, 180, 255, 0.08);
+            border-radius: 40px;
+            padding: 1.2rem 1.8rem;
+            margin-top: 1.2rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .telegram-highlight .contact-btn {
+            background: rgba(0, 180, 255, 0.08);
+            border: 1px solid rgba(0, 180, 255, 0.15);
+            padding: 0.4rem 1.8rem;
+            border-radius: 60px;
+            color: #b7e4ff;
+            font-weight: 500;
+            text-decoration: none;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .telegram-highlight .contact-btn:hover {
+            background: rgba(0, 180, 255, 0.15);
+            border-color: #5b8cff;
+            color: #fff;
+        }
+
+        .footer-note {
+            margin-top: 2.2rem;
+            padding-top: 1.2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            color: #8aa3d0;
+            font-size: 0.9rem;
+        }
+
+        .footer-note .badge-telegram {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(0, 180, 255, 0.04);
+            padding: 0.2rem 1.2rem 0.2rem 0.8rem;
+            border-radius: 60px;
+        }
+
+        @media (max-width: 700px) {
+            .dashboard {
+                padding: 1.2rem;
+            }
+            .logo-text {
+                font-size: 1.4rem;
+            }
+            .nav {
+                gap: 0.3rem 0.8rem;
+            }
+            .telegram-highlight {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+            .pricing-grid {
+                grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            }
+        }
+
+        .toast-message {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 20, 40, 0.95);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 180, 255, 0.2);
+            padding: 0.8rem 2rem;
+            border-radius: 60px;
+            color: #d6e4ff;
+            font-weight: 500;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.7);
+            z-index: 999;
+            display: none;
+            font-size: 0.95rem;
+            gap: 12px;
+            align-items: center;
+            max-width: 90%;
+        }
+
+        .toast-message i {
+            color: #5b8cff;
+        }
+
+        .toast-message.show {
+            display: flex;
+            animation: fadeUp 0.3s ease;
+        }
+
+        @keyframes fadeUp {
+            0% {
+                opacity: 0;
+                transform: translateX(-50%) translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+
+        /* ===== REDIRECT OVERLAY ===== */
+        .redirect-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .redirect-overlay.show {
+            display: flex;
+        }
+
+        .redirect-box {
+            background: rgba(14, 18, 34, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(80, 180, 255, 0.15);
+            border-radius: 32px;
+            padding: 2.5rem 2.5rem;
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            animation: modalIn 0.3s ease;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.9);
+        }
+
+        @keyframes modalIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.9) translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .redirect-box .icon {
+            font-size: 3.5rem;
+            color: #5b8cff;
+            margin-bottom: 0.5rem;
+        }
+
+        .redirect-box h2 {
+            color: #d6e4ff;
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .redirect-box p {
+            color: #8aa3d0;
+            font-size: 0.95rem;
+            margin-bottom: 0.3rem;
+            line-height: 1.6;
+        }
+
+        .redirect-box .highlight {
+            color: #b7e4ff;
+            font-weight: 600;
+        }
+
+        .redirect-box .telegram-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(145deg, #0088ff, #6d28d9);
+            color: #fff;
+            padding: 0.7rem 2.2rem;
+            border-radius: 60px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            margin-top: 1.2rem;
+            transition: 0.2s;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 4px 20px rgba(0, 136, 255, 0.2);
+        }
+
+        .redirect-box .telegram-btn:hover {
+            transform: scale(1.04);
+            box-shadow: 0 6px 30px rgba(0, 136, 255, 0.35);
+        }
+
+        .redirect-box .close-btn {
+            margin-top: 1.2rem;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: #8aa3d0;
+            padding: 0.4rem 1.8rem;
+            border-radius: 60px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: 0.2s;
+        }
+
+        .redirect-box .close-btn:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: #d6e4ff;
+        }
+
+        .redirect-box .status-badge {
+            display: inline-block;
+            background: rgba(0, 180, 255, 0.1);
+            border: 1px solid rgba(0, 180, 255, 0.15);
+            padding: 0.2rem 1.2rem;
+            border-radius: 60px;
+            font-size: 0.8rem;
+            color: #8ac8ff;
+            margin-top: 0.8rem;
+        }
+
+        @media (max-width: 500px) {
+            .redirect-box {
+                padding: 1.5rem;
+            }
+            .redirect-box .icon {
+                font-size: 2.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard">
+
+        <!-- ===== HEADER ===== -->
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon"><i class="fas fa-rocket"></i></div>
+                <span class="logo-text">TurboSMM</span>
+                <span class="logo-badge">⚡ Growth</span>
+            </div>
+            <div class="user-area">
+                <i class="fas fa-user-circle"></i>
+                <span>@Quvonchbek</span>
+                <i class="fas fa-chevron-down" style="font-size:0.65rem; opacity:0.4;"></i>
+            </div>
+        </header>
+
+        <!-- ===== NAV (faqat Bosh sahifa) ===== -->
+        <nav class="nav">
+            <a href="#" class="active"><i class="fas fa-home"></i> Bosh sahifa</a>
+        </nav>
+
+        <!-- ===== INSTAGRAM ===== -->
+        <div class="section-title">
+            <i class="fab fa-instagram" style="color:#e4405f;"></i> Instagram obunachi
+            <span style="font-size:0.7rem; background:rgba(0,180,255,0.05); padding:0.1rem 1rem; border-radius:60px; margin-left:8px; color:#8ac8ff;">✅ 1 yil kafolat</span>
+        </div>
+
+        <div class="pricing-grid">
+            <div class="price-card" data-service="Instagram 300" data-price="9 000">
+                <div class="amount">9 000 so‘m</div>
+                <div class="desc">300 ta obunachi</div>
+                <div class="feature"><i class="fas fa-check-circle"></i> 1 yil kafolat</div>
+                <div class="feature"><i class="fas fa-bolt"></i> Tezkor start</div>
+                <button class="btn-order"><i class="fas fa-shopping-cart"></i> Buyurtma berish</button>
+            </div>
+            <div class="price-card" data-service="Instagram 400" data-price="12 000">
+                <div class="amount">12 000 so‘m</div>
+                <div class="desc">400 ta obunachi</div>
+                <div class="feature"><i class="fas fa-check-circle"></i> 1 yil kafolat</div>
+                <div class="feature"><i class="fas fa-chart-line"></i> Barqaror o‘sish</div>
+                <button class="btn-order"><i class="fas fa-shopping-cart"></i> Buyurtma berish</button>
+            </div>
+            <div class="price-card" data-service="Instagram 500" data-price="15 000">
+                <div class="amount">15 000 so‘m</div>
+                <div class="desc">500 ta obunachi</div>
+                <div class="feature"><i class="fas fa-check-circle"></i> 1 yil kafolat</div>
+                <div class="feature"><i class="fas fa-shield-alt"></i> Xavfsiz xizmat</div>
+                <button class="btn-order"><i class="fas fa-shopping-cart"></i> Buyurtma berish</button>
+            </div>
+            <div class="price-card" data-service="Instagram 1000" data-price="30 000">
+                <div class="amount">30 000 so‘m</div>
+                <div class="desc">1 000 ta obunachi</div>
+                <div class="feature"><i class="fas fa-check-circle"></i> 1 yil kafolat</div>
+                <div class="feature"><i class="fas fa-rocket"></i> Premium sifat</div>
+                <button class="btn-order"><i class="fas fa-shopping-cart"></i> Buyurtma berish</button>
+            </div>
+        </div>
+
+        <!-- ===== TELEGRAM ===== -->
+        <div class="section-title" style="margin-top: 2rem;">
+            <i class="fab fa-telegram-plane" style="color:#26a5e4;"></i> Telegram obunachi
+            <span style="font-size:0.7rem; background:rgba(0,180,255,0.05); padding:0.1rem 1rem; border-radius:60px; margin-left:8px; color:#8ac8ff;">⚡ Avtomatik</span>
+        </div>
+
+        <div class="pricing-grid">
+            <div class="price-card" data-service="Telegram 300" data-price="10 500">
+                <div class="amount">10 500 so‘m</div>
+                <div class="desc">300 ta obunachi</div>
+                <div class="feature"><i class="fas fa-check-circle"></i> 90 kun kafolat</div>
+                <button class="btn-order"><i class="fas fa-shopping-cart"></i> Buyurtma berish</button>
+            </div>
+            <div class="price-card" data-service="Telegram 400" data-price="14 000">
+                <div class="amount">14 000 so‘m</div>
+                <div class="desc">400 ta obunachi</div>
+                <div class="feature"><i class="fas fa-check-circle"></i> 90 kun kafolat</div>
+                <button class="btn-order"><i class="fas fa-shopping-cart"></i> Buyurtma berish</button>
+            </div>
+            <div class="price-card" data-service="Telegram 500" data-price="18 000">
+                <div class="amount">18 000 so‘m</div>
+                <div class="desc">500 ta obunachi</div>
+                <div class="feature"><i class="fas fa-check-circle"></i> 90 kun kafolat</div>
+                <button class="btn-order"><i class="fas fa-shopping-cart"></i> Buyurtma berish</button>
+            </div>
+            <div class="price-card" data-service="Telegram 1000" data-price="35 000">
+                <div class="amount">35 000 so‘m</div>
+                <div class="desc">1 000 ta obunachi</div>
+                <div class="feature"><i class="fas fa-check-circle"></i> 90 kun kafolat</div>
+                <button class="btn-order"><i class="fas fa-shopping-cart"></i> Buyurtma berish</button>
+            </div>
+            <div class="price-card" data-service="Telegram 5000" data-price="160 000">
+                <div class="amount">160 000 so‘m</div>
+                <div class="desc">5 000 ta obunachi</div>
+                <div class="feature"><i class="fas fa-check-circle"></i> 90 kun kafolat</div>
+                <button class="btn-order"><i class="fas fa-shopping-cart"></i> Buyurtma berish</button>
+            </div>
+            <div class="price-card" data-service="Telegram 10000" data-price="310 000">
+                <div class="amount">310 000 so‘m</div>
+                <div class="desc">10 000 ta obunachi</div>
+                <div class="feature"><i class="fas fa-check-circle"></i> 90 kun kafolat</div>
+                <button class="btn-order"><i class="fas fa-shopping-cart"></i> Buyurtma berish</button>
+            </div>
+            <div class="price-card" data-service="Telegram 50000" data-price="1 450 000">
+                <div class="amount">1 450 000 so‘m</div>
+                <div class="desc">50 000 ta obunachi</div>
+                <div class="feature"><i class="fas fa-check-circle"></i> 90 kun kafolat</div>
+                <button class="btn-order"><i class="fas fa-shopping-cart"></i> Buyurtma berish</button>
+            </div>
+        </div>
+
+        <!-- ===== TELEGRAM CONTACT ===== -->
+        <div class="telegram-highlight">
+            <div>
+                <i class="fas fa-info-circle" style="color:#5b8cff;"></i>
+                <span style="font-weight:500; margin-left:6px;">Narxlar va natijalar xizmat turiga qarab farq qilishi mumkin.</span>
+            </div>
+            <a href="https://t.me/Quvonchbek_jumaboyev" target="_blank" class="contact-btn">
+                <i class="fab fa-telegram-plane"></i> @Quvonchbek_jumaboyev
+                <i class="fas fa-arrow-right" style="font-size:0.7rem;"></i>
+            </a>
+        </div>
+
+        <!-- ===== FOOTER ===== -->
+        <div class="footer-note">
+            <div style="display:flex; gap:18px; flex-wrap:wrap;">
+                <span><i class="fas fa-fire" style="color:#e4405f;"></i> Sifat</span>
+                <span><i class="fas fa-bolt" style="color:#fbbf24;"></i> Tezlik</span>
+                <span><i class="fas fa-shield-alt" style="color:#4caf88;"></i> Ishonch</span>
+            </div>
+            <div class="badge-telegram">
+                <i class="fab fa-telegram-plane" style="color:#26a5e4;"></i>
+                <span>@Quvonchbek_jumaboyev</span>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ===== REDIRECT OVERLAY (Buyurtma oynasi) ===== -->
+    <div class="redirect-overlay" id="redirectOverlay">
+        <div class="redirect-box">
+            <div class="icon">
+                <i class="fas fa-paper-plane"></i>
+            </div>
+            <h2 id="modalTitle">📩 Buyurtma tayyor!</h2>
+            <p id="modalDesc">
+                Siz <span class="highlight" id="modalService">Instagram 500</span> paketini tanladingiz.<br />
+                Narxi: <span class="highlight" id="modalPrice">15 000 so‘m</span>
+            </p>
+            <p style="font-size:0.85rem; color:#7a93c0; margin-top:0.5rem;">
+                <i class="fas fa-clock" style="color:#fbbf24;"></i> Admin tez orada javob beradi
+            </p>
+            <div class="status-badge">
+                <i class="fas fa-circle" style="color:#4caf88; font-size:0.5rem;"></i> Admin online
+            </div>
+            <br />
+            <a href="#" target="_blank" class="telegram-btn" id="telegramOrderBtn">
+                <i class="fab fa-telegram-plane"></i> Telegramda yozish
+            </a>
+            <br />
+            <button class="close-btn" onclick="closeOverlay()"><i class="fas fa-times"></i> Yopish</button>
+        </div>
+    </div>
+
+    <!-- ===== TOAST ===== -->
+    <div id="toast" class="toast-message">
+        <i class="fas fa-check-circle" style="color:#4caf88;"></i>
+        <span id="toastText">Buyurtma qabul qilindi!</span>
+    </div>
+
+    <script>
+        (function() {
+            const orderBtns = document.querySelectorAll('.btn-order');
+            const overlay = document.getElementById('redirectOverlay');
+            const modalService = document.getElementById('modalService');
+            const modalPrice = document.getElementById('modalPrice');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalDesc = document.getElementById('modalDesc');
+            const telegramBtn = document.getElementById('telegramOrderBtn');
+            const toast = document.getElementById('toast');
+            const toastText = document.getElementById('toastText');
+
+            const ADMIN_TELEGRAM = 'Quvonchbek_jumaboyev';
+
+            // Overlay ochish
+            function openOverlay(service, price) {
+                modalService.textContent = service;
+                modalPrice.textContent = price + ' so‘m';
+                modalTitle.textContent = '📩 Buyurtma tayyor!';
+                modalDesc.innerHTML = `
+                    Siz <span class="highlight">${service}</span> paketini tanladingiz.<br />
+                    Narxi: <span class="highlight">${price} so‘m</span>
+                `;
+
+                // Telegram link tayyorlash - xabar matni bilan
+                const message = `🛒 TurboSMM dan buyurtma:\n\n📦 Xizmat: ${service}\n💰 Narx: ${price} so‘m\n\n✅ Buyurtma berishni tasdiqlang!`;
+                const encodedMessage = encodeURIComponent(message);
+                telegramBtn.href = `https://t.me/${ADMIN_TELEGRAM}?text=${encodedMessage}`;
+
+                overlay.classList.add('show');
+                document.body.style.overflow = 'hidden';
+            }
+
+            // Overlay yopish
+            window.closeOverlay = function() {
+                overlay.classList.remove('show');
+                document.body.style.overflow = '';
+            };
+
+            // Overlay tashqarisiga bosganda yopish
+            overlay.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closeOverlay();
+                }
+            });
+
+            // ESC tugmasi
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    closeOverlay();
+                }
+            });
+
+            // ----- Buyurtma tugmasi -----
+            orderBtns.forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const card = this.closest('.price-card');
+                    if (!card) return;
+
+                    const service = card.getAttribute('data-service') || 'Xizmat';
+                    const price = card.getAttribute('data-price') || '0';
+
+                    // Overlay ochish
+                    openOverlay(service, price);
+
+                    // Toast xabar
+                    toastText.textContent = `✅ ${service} — ${price} so‘m buyurtma qabul qilindi!`;
+                    toast.classList.add('show');
+                    clearTimeout(window.toastTimer);
+                    window.toastTimer = setTimeout(() => {
+                        toast.classList.remove('show');
+                    }, 3000);
+
+                    // Animatsiya
+                    this.style.transform = 'scale(0.92)';
+                    setTimeout(() => { this.style.transform = ''; }, 150);
+                });
+            });
+
+            // ----- Aloqa tugmasi (admin) -----
+            document.querySelectorAll('.contact-btn').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    toastText.textContent = '📩 Telegram admin @Quvonchbek_jumaboyev ga yozing!';
+                    toast.classList.add('show');
+                    clearTimeout(window.toastTimer);
+                    window.toastTimer = setTimeout(() => {
+                        toast.classList.remove('show');
+                    }, 3000);
+                });
+            });
+
+            // Toastni yopish
+            toast.addEventListener('click', function() {
+                this.classList.remove('show');
+            });
+
+            // Nav link
+            document.querySelectorAll('.nav a').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    document.querySelectorAll('.nav a').forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+
+        })();
+    </script>
